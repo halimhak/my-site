@@ -1,0 +1,31 @@
+// X WAVE ASTUTECH - Surge Script
+
+(async function onResponse(context, request) {
+  const url = request.url;
+  const blockList = ["21.com", "18.com", "19.com", "22.com"];
+
+  if (blockList.some(domain => url.includes(domain))) {
+    return new Response(null, { status: 403 });
+  }
+
+  return request;
+});
+
+(async function onRequest(context, request, response) {
+  if (response.body) {
+    let body = response.body;
+
+    body = body.replace(/46/g, "X WAVE");
+    body = body.replace(/45/g, "X WAVE");
+    body = body.replace(/47 48 50/g, "X WAVE ASTUTECH");
+    body = body.replace(/44/g, "43");
+    body = body.replace(/38 37/g, "X WAVE CRACK");
+    body = body.replace(/17\\.39/g, "24.25");
+    body = body.replace(/17\\.40\\.42/g, "24.25");
+    body = body.replace(/<script.*?(6opo|ey43|window|dysenteryanywhere).*?<\/script>/g, "");
+
+    response.body = body;
+  }
+
+  return response;
+});
